@@ -1,34 +1,43 @@
 # Chord
 
-Non-custodial trading API and AI agent. One quote call finds the best route across the DEXs of eight EVM chains
-(Ethereum, Monad, Robinhood Chain, Arc, Avalanche, Base, BNB Chain and Arbitrum One), and one router contract executes
-it in a single transaction. On Solana, Chord quotes swaps through its own Solana router and Jupiter and returns an
-unsigned transaction for the user's wallet. Next to trading, Chord keeps a live index of swaps, holders, LP positions and
-wallet PnL on all nine chains, which apps and AI agents can query.
+**Trade smarter with agents.**
 
-- App (Cash, stocks, perps, Earn and the AI Copilot), on iOS (TestFlight) and the web: https://getchord.xyz
+Chord is an agentic trading platform: an AI agent researches the market, checks the risk and prepares the trade, and
+you approve it or set the rules it runs under, all from your own wallet.
+
+- **Ask.** A question in plain words. The agent reads on-chain trades, wallets, liquidity and news, and answers with the
+  numbers and where each one came from.
+- **Check.** It looks for fake volume, groups of wallets buying together, and tokens that can be bought but not sold.
+- **Trade.** "Buy $25 of it" opens the order in the chat. You approve it, and our own router finds the price.
+- **Automate.** Orders it runs for you: buy every week, buy at a price, take profit, cut a loss. You set them and you can
+  stop them.
+
+This repository holds the open part of the stack: the contracts every trade settles through, and the tools that let
+another AI agent use the same data and routing.
+
+- App: https://getchord.xyz/ask
 - Docs and API reference: https://getchord.xyz/docs
+- Hosted MCP server: `https://api.getchord.xyz/v1/mcp`
 - API: https://api.getchord.xyz/v1 (what each chain serves: https://api.getchord.xyz/v1/chains)
 - Status, measured every minute from Cloudflare: https://getchord.xyz/status
-- Hosted MCP server: `https://api.getchord.xyz/v1/mcp`
 
-Chord started as NullTerminal, a DEX aggregator on Monad. Contract and package names that start with `Null` come
-from that period; the `Chord*` contracts in `contracts/src/chord/` are the current builds of the same code.
+Chord was NullTerminal, a DEX aggregator on Monad, until September 2026. Contract and package names that start with
+`Null` come from that period; the `Chord*` contracts in `contracts/src/chord/` are the current builds of the same code.
 
 ## The app
 
-Chord is also a trading app, live on iOS (TestFlight) and the web at https://getchord.xyz. The app's code is closed;
-it trades through the same API and contracts as everything in this repository.
+The app runs on the web at https://getchord.xyz and on iOS (TestFlight). Its code is closed; it trades through the same
+API and contracts as everything in this repository.
 
-- **Cash**: one dollar balance, held as USDG on Robinhood Chain. USDC or USDG can be added from other networks; from
-  Arbitrum it takes one signature.
-- **Stocks**: 192 of the 195 tokenized stocks on Robinhood Chain, bought and sold from Cash with no gas and no wallet
-  pop-up.
-- **Cross-chain trading**: the same Cash buys tokens on Arbitrum. The app moves the money; the user never bridges.
-- **Perps**: long or short from Cash on Lighter's Robinhood Chain exchange, up to 10x, where Lighter offers perps.
+- **Ask and Copilot**: the agent as a chat, and the same agent pinned to the token on the trading screen. It reads the
+  news, X and on-chain trades, and answers with dated sources (`POST /v1/ask`).
+- **Cash**: one dollar balance in the user's own wallet, held as USDG on Robinhood Chain. USDC or USDG can be added from
+  other networks; from Arbitrum it takes one signature.
+- **Standing orders**: recurring buys, limit orders, take profit and stop loss, set by the user.
+- **Cross-chain trading**: the same Cash buys tokens on other networks. The app moves the money; the user never bridges.
+- **Tokenized stocks**: bought and sold from Cash with no gas and no wallet pop-up.
+- **Perps**: long or short from Cash on Lighter, up to 10x, where Lighter offers perps.
 - **Earn**: Cash into the Morpho USDG vault on Robinhood Chain. Chord takes no fee on it.
-- **AI Copilot**: a chat pinned to the token on the trading screen. It reads the news, X and on-chain trades, and
-  answers with dated sources (`copilot` on `POST /v1/ask`).
 
 ## Use it from an AI agent
 
@@ -39,9 +48,9 @@ claude mcp add --transport http chord https://api.getchord.xyz/v1/mcp
 gemini extensions install https://github.com/getchordlabs/chord   # Gemini CLI, reads gemini-extension.json
 ```
 
-17 tools, each taking a `chain`: `chord_chains`, `chord_status`, `chord_overview`, `chord_tokens`, `chord_search`,
+15 tools, each taking a `chain`: `chord_chains`, `chord_status`, `chord_overview`, `chord_tokens`, `chord_search`,
 `chord_token`, `chord_trades`, `chord_candles`, `chord_wallet`, `chord_wallet_trades`, `chord_smart_money`,
-`chord_holders`, `chord_lp_pools`, `chord_lp_positions`, `chord_quote`, `chord_swap_tx` and `chord_ask`. Nothing signs
+`chord_holders`, `chord_quote`, `chord_swap_tx` and `chord_ask`. Nothing signs
 or sends: `chord_swap_tx` returns an unsigned transaction, the approval it needs and a simulation run as the taker.
 
 Listed in the official MCP Registry as `io.github.getchordlabs/chord` (`server.json` in this repository) and on
@@ -54,14 +63,14 @@ function-calling manifest at https://api.getchord.xyz/v1/mcp/tools.json.
 | Chain | Chain id | Swaps (quote + unsigned transaction) | Data |
 |---|---|---|---|
 | Ethereum | 1 | yes | tokens, trades, candles, wallet PnL |
-| Monad | 143 | yes | tokens, trades, candles, wallet PnL, smart money, LP |
-| Robinhood Chain | 4663 | yes | tokens, trades, candles, wallet PnL, smart money, holders, LP |
-| Arc | 5042 | yes | tokens, trades, candles, wallet PnL, smart money, holders, LP |
+| Monad | 143 | yes | tokens, trades, candles, wallet PnL, smart money |
+| Robinhood Chain | 4663 | yes | tokens, trades, candles, wallet PnL, smart money, holders |
+| Arc | 5042 | yes | tokens, trades, candles, wallet PnL, smart money, holders |
 | Avalanche C-Chain | 43114 | yes | tokens, trades, candles, wallet PnL |
 | Base | 8453 | yes | tokens, trades, candles, wallet PnL |
 | BNB Chain | 56 | yes | tokens, trades, candles, wallet PnL |
 | Arbitrum One | 42161 | yes | tokens, trades, candles, wallet PnL |
-| Solana | none | yes, through `/v1/sol/trade/*` (not in the MCP tools yet) | tokens, trades, candles, wallet PnL, smart traders, LP |
+| Solana | none | yes, through `/v1/sol/trade/*` (not in the MCP tools yet) | tokens, trades, candles, wallet PnL, smart traders |
 
 `GET /v1/chains` answers the same table with the route behind each capability (Solana swaps live under
 `/v1/sol/trade/*`, outside that table).
