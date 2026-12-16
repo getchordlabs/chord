@@ -7,7 +7,7 @@ description: >-
   Ethereum. Use when the user asks for a token price or chart, the most traded or trending tokens,
   chain or DEX volume, a swap quote or route, an unsigned swap for their own wallet to sign, a
   Robinhood Chain stock token and its gap to the real share, holders, smart-money wallets, a
-  wallet's PnL, liquidity pools, or Chord Ask analysis on these chains. Also Solana: pump.fun /
+  wallet's PnL, or Chord Ask analysis on these chains. Also Solana: pump.fun /
   PumpSwap / Meteora / Raydium / Orca token boards, prices, candles, traders, wallet PnL, and SOL
   swaps quoted for the user's own wallet. Do NOT use for other chains (Optimism, Polygon,
   TRON...), exchange accounts, perps or limit orders, transfers, withdrawals or bridging, or general
@@ -22,9 +22,10 @@ metadata:
 
 # Chord
 
-Chord indexes every DEX swap on eight EVM chains from its own tape, prices tokens from those trades,
-and routes a swap across every venue on a chain through one router contract. With this skill you
-read that data and prepare swaps carefully. **You never sign and never hold funds.** On EVM chains the
+Chord is an agentic trading platform (getchord.xyz): its agent researches a market, checks the risk and prepares the trade,
+and a person approves it. This skill gives your agent the same stack: Chord's own index of every DEX swap
+on eight EVM chains, prices made from those trades, and one router contract that splits a swap across every
+venue on a chain. With this skill you read that data and prepare swaps carefully. **You never sign and never hold funds.** On EVM chains the
 user's wallet signs and broadcasts. On Solana the user's wallet signs, and you only hand those signed bytes
 to `POST /v1/sol/trade/send`, where Chord's API broadcasts them.
 
@@ -90,7 +91,6 @@ everyone since 2026-10-15: quote, confirmation summary, the user's wallet signs 
 | Anything on Solana: a pump.fun / Meteora / Raydium token, board, chart, who traded it, a wallet's PnL | `chord.py token\|price\|board solana ...`, then `/v1/chains/solana/*` (never lower-case a mint) | `references/solana.md` |
 | Buy or sell a Solana token (SOL on one side) | `chord.py get "/v1/sol/trade/quote?mint=MINT&side=buy\|sell&amount=BASE_UNITS&wallet=W&slippageBps=100"`, confirmation summary, explicit yes; the user's wallet signs `quote.tx` unchanged, then `POST /v1/sol/trade/send`, poll `/v1/sol/trade/tx/{sig}` | `references/solana.md` |
 | A wallet's PnL | `/v1/portfolio/{w}/pnl?chain=ID` (5042, 4663, 143) · `/v1/chains/{key}/wallet/{w}` (43114, 8453, 56, 42161, 1) | `references/data.md` |
-| LP pools, fee APR, LP positions | `/v1/lp/pools?chain=ID`, `/v1/lp/positions?chain=ID&owner=W` (5042, 4663, 143) | `references/data.md` |
 | Backtest a strategy (supertrend, EMA cross, RSI, Donchian) on a perp, FX pair or gold | `GET /v1/backtest?symbol=BTC&interval=4h&strategy=supertrend&days=365` (simulated; quote `assumptions` with the result) | `references/data.md` |
 | Open question: analysis, levels, "is this token safe", wallet balances, comparisons, BTC or macro context | `chord.py ask "QUESTION"` (wraps `POST /v1/ask`, `"stream": false`; needs a key) | `references/ask.md` |
 | Chord's analyst picks | `GET /v1/ask/picks` (public) | `references/ask.md` |

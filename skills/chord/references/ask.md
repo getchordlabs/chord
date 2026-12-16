@@ -47,7 +47,7 @@ Body:
 
 ## Auth
 
-- **API key** (`X-API-Key`). The user signs in at https://getchord.xyz/ask (Google or wallet), opens
+- **API key** (`X-API-Key`). The user signs in at https://getchord.xyz/ask with a Chord account, opens
   Settings > API Key and creates one; a key from https://getchord.xyz/developer works too. Free tier:
   60 requests a minute across the API. Keep the key in `CHORD_API_KEY`; never print or log it.
 - Without a key the call answers `401 UNAUTHORIZED`. Tell the user how to get a key, then continue
@@ -67,7 +67,7 @@ Body:
   "parts": [{ "t": "md", "text": "**... leads Arc by 24h volume.**" }, { "t": "viz", "i": 0 }, { "t": "md", "text": "*... UTC. Chord's index.*" }],
   "details": null,
   "viz": [{ "kind": "table", "title": "...", "columns": ["Token", "Price", "24h", "Volume"], "rows": ["..."] }],
-  "citations": [{ "label": "Markets", "href": "/markets" }],
+  "citations": [{ "label": "Arc markets", "href": "/ask/trade?chain=5042" }],
   "quote": null,
   "artifact": null,
   "toolsUsed": ["chain_tokens"],

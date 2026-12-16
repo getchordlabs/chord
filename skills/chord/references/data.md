@@ -137,18 +137,7 @@ curl -s "$BASE/chains/base/wallet/{wallet}"           # Avalanche, Base, BNB, Ar
 - Chord has no balance endpoint in the public REST API. For "what is in my wallet" use Ask with the
   wallet (`references/ask.md`) or the user's wallet / block explorer.
 
-## 8. Liquidity (Arc, Robinhood Chain, Monad)
-
-```bash
-curl -s "$BASE/lp/overview?chain=5042"
-curl -s "$BASE/lp/pools?chain=5042&sort=fee_tvl&limit=10"     # TVL, volume, fees, fee/TVL, APR; suspect pools hidden unless flagged=1
-curl -s "$BASE/lp/positions?chain=5042&owner={wallet}&status=open"
-curl -s "$BASE/lp/leaderboard?chain=5042&sort=profit&limit=10"
-```
-
-APR figures annualise one window of fees: say which window (`interval`) and that it is not a forecast.
-
-## 9. Freshness and coverage
+## 8. Freshness and coverage
 
 - `updatedAt` (ms) on most answers; `coverage.stale: true` or a large `staleSec` means the rollup is
   behind. Say so instead of presenting old numbers as live.
@@ -156,7 +145,7 @@ APR figures annualise one window of fees: say which window (`interval`) and that
 - Robinhood Chain stock tokens trade around the clock on-chain while the underlying exchange does
   not: see `stocks.md`.
 
-## 10. Backtests (Hyperliquid perps, FX, gold)
+## 9. Backtests (Hyperliquid perps, FX, gold)
 
 `GET /v1/backtest` replays one bar-close strategy over stored candles. It is a simulation: nothing
 is traded, and it is not about the eight EVM chains above (the candles are Hyperliquid perps and

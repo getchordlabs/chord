@@ -1,13 +1,16 @@
 # chord-agent
 
-A stdio bridge to the hosted Chord MCP server, plus a function-calling manifest.
+[Chord](https://getchord.xyz) is an agentic trading platform: an AI agent researches the market, checks the risk and prepares the trade, and
+the person approves it. This package gives your own agent the same tools: a stdio bridge to the hosted Chord MCP server, plus a
+function-calling manifest.
 
 The tools live in the API (`POST https://api.getchord.xyz/v1/mcp`, source `packages/api/src/services/mcp/tools.ts`).
 This package only carries the protocol: it lists and calls those tools over HTTP, so a new or changed tool reaches every
-install without a release. 17 tools today; every data tool takes a `chain` (`ethereum`, `monad`, `robinhood`, `arc`,
+install without a release. 15 tools today; every data tool takes a `chain` (`ethereum`, `monad`, `robinhood`, `arc`,
 `avalanche`, `base`, `bnb`, `arbitrum`, `solana`). Nothing signs or sends: `chord_swap_tx` returns an unsigned transaction for the caller's wallet.
 
-**Use the hosted server directly when your client speaks HTTP** (Claude Code, Claude Desktop, Cursor):
+**Use the hosted server directly when your client speaks HTTP** (ChatGPT, Claude, Gemini, Grok, Codex, Claude Code, Antigravity,
+Cursor and others; steps for each at https://getchord.xyz/docs/agents/connect/):
 
 ```bash
 claude mcp add --transport http chord https://api.getchord.xyz/v1/mcp

@@ -670,7 +670,8 @@ META_ROUTERS = {
         42161: ["0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae"],
         1: ["0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae"],
     },
-    "relay": {c: ["0xccc88a9d1b4ed6b0eaba998850414b24f1c315be", "0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f"] for c in (143, 4663, 5042, 43114, 8453, 56, 42161, 1)},
+    "relay": {c: ["0xccc88a9d1b4ed6b0eaba998850414b24f1c315be", "0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f",
+                  "0x5567954cd026cebfe486062cb75848e0f1c12e58", "0x0729e2a4716d9f7dd17858d5d504426d228697f7"] for c in (143, 4663, 5042, 43114, 8453, 56, 42161, 1)},
 }
 PROVIDER_NAMES = {"chord": "Chord router", "kyberswap": "KyberSwap", "monorail": "Monorail", "lifi": "LI.FI", "relay": "Relay"}
 
