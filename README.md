@@ -1,5 +1,7 @@
 # Chord
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-getchordlabs-chord-d9ec11a3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-getchordlabs-chord-d9ec11a3)
+
 **Trade smarter with agents.**
 
 Chord is an agentic trading platform: an AI agent researches the market, checks the risk and prepares the trade, and
