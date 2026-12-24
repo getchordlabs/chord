@@ -53,8 +53,7 @@ gemini extensions install https://github.com/getchordlabs/chord   # Gemini CLI, 
 `chord_holders`, `chord_quote`, `chord_swap_tx` and `chord_ask`. Nothing signs
 or sends: `chord_swap_tx` returns an unsigned transaction, the approval it needs and a simulation run as the taker.
 
-Listed in the official MCP Registry as `io.github.getchordlabs/chord` (`server.json` in this repository) and on
-Smithery as [tuantqse90/chord](https://smithery.ai/servers/tuantqse90/chord). Other ways in: the REST API with its
+Listed in the official MCP Registry as `io.github.getchordlabs/chord` (`server.json` in this repository). Other ways in: the REST API with its
 OpenAPI spec (`openapi/`), the Agent Skill (`skills/chord/`), the Docs MCP at https://getchord.xyz/docs/mcp and the
 function-calling manifest at https://api.getchord.xyz/v1/mcp/tools.json.
 
