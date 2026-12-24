@@ -48,8 +48,8 @@ claude mcp add --transport http chord https://api.getchord.xyz/v1/mcp
 gemini extensions install https://github.com/getchordlabs/chord   # Gemini CLI, reads gemini-extension.json
 ```
 
-15 tools, each taking a `chain`: `chord_chains`, `chord_status`, `chord_overview`, `chord_tokens`, `chord_search`,
-`chord_token`, `chord_trades`, `chord_candles`, `chord_wallet`, `chord_wallet_trades`, `chord_smart_money`,
+17 tools, each taking a `chain`: `chord_chains`, `chord_status`, `chord_overview`, `chord_tokens`, `chord_search`,
+`chord_token`, `chord_check`, `chord_trades`, `chord_candles`, `chord_balances`, `chord_wallet`, `chord_wallet_trades`, `chord_smart_money`,
 `chord_holders`, `chord_quote`, `chord_swap_tx` and `chord_ask`. Nothing signs
 or sends: `chord_swap_tx` returns an unsigned transaction, the approval it needs and a simulation run as the taker.
 
