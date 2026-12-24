@@ -1,6 +1,7 @@
 {
   "name": "chord",
-  "version": "1.2.0",
+  "version": "1.2.1",
+  "description": "Chord for Gemini CLI: token checks, prices, candles, on-chain trades and wallet PnL, plus swap quotes that end in an unsigned transaction for your own wallet.",
   "mcpServers": {
     "chord": {
       "httpUrl": "https://api.getchord.xyz/v1/mcp"
